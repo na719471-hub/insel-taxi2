@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insel Taxi Ratzeburg | Premium Service 24/7</title>
+    <meta name="description" content="Insel Taxi Ratzeburg - Ihr moderner Fahrservice. 24h Service, Flughafentransfer & Krankenfahrten.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-taxi"></i></span>
+                <span class="logo-text">INSEL<span class="highlight">TAXI</span></span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#start" class="active">Start</a></li>
+                <li><a href="#services">Service</a></li>
+                <li><a href="#flotte">Flotte</a></li>
+                <li><a href="#tarife">Preise</a></li>
+                <li><a href="#buchen" class="nav-btn-highlight">Jetzt Buchen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="floating-btns">
+        <a href="tel:04541802080" class="float-btn call-btn" title="Anrufen">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+        <a href="https://wa.me/491739189239" target="_blank" class="float-btn wa-btn" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <header id="start" class="hero-header">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text-box">
+                <span class="badge">24/7 in Ratzeburg</span>
+                <h1>Ankommen mit <br><span>Stil & Komfort.</span></h1>
+                <p>Nicht nur ein Taxi, sondern Ihr Partner für Mobilität. Pünktlich, sicher und modern durch das Herzogtum Lauenburg.</p>
+                <div class="hero-actions">
+                    <a href="tel:04541802080" class="btn btn-primary"><i class="fas fa-phone"></i> 04541 802080</a>
+                    <a href="#services" class="btn btn-outline">Mehr erfahren</a>
+                </div>
+            </div>
+            </div>
+    </header>
+
+    <section id="buchen" class="booking-overlap">
+        <div class="container">
+            <div class="booking-card glass-card">
+                <div class="booking-header">
+                    <h2><i class="far fa-calendar-check"></i> Online Fahrt buchen</h2>
+                    <p>Bequem reservieren. Wir bestätigen Ihre Fahrt in Kürze.</p>
+                </div>
+                
+                <form id="fahrtForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Ihr Name</label>
+                            <input type="text" name="name" placeholder="Max Mustermann" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Telefon</label>
+                            <input type="tel" name="phone" placeholder="Für Rückfragen" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>E-Mail Adresse</label>
+                            <input type="email" name="email" placeholder="bestaetigung@beispiel.de" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Von</label>
+                            <input type="text" name="start" placeholder="Abholadresse" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nach</label>
+                            <input type="text" name="destination" placeholder="Zieladresse" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Datum</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Uhrzeit</label>
+                            <input type="time" name="time" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Personen & Details</label>
+                            <div class="combined-input">
+                                <input type="number" name="passengers" placeholder="Anzahl" min="1" max="8" style="width: 80px;" required>
+                                <input type="text" name="note" placeholder="Kindersitz, Kartenzahlung, etc.">
+                            </div>
+                        </div>
+                        <div class="input-group full-width checkbox-group">
+                            <input type="checkbox" id="dsgvo" name="datenschutz" required>
+                            <label for="dsgvo">Ich akzeptiere die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Kostenlos Anfragen <i class="fas fa-paper-plane"></i></button>
+                    <p id="status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-flex">
+                <div class="stat">
+                    <span class="number">10+</span>
+                    <span class="label">Jahre Erfahrung</span>
+                </div>
+                <div class="stat">
+                    <span class="number">24/7</span>
+                    <span class="label">Einsatzbereit</span>
+                </div>
+                <div class="stat">
+                    <span class="number">3k+</span>
+                    <span class="label">Gäste pro Jahr</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">Was wir bieten</span>
+                <h2>Unser Service-Angebot</h2>
+            </div>
+            
+            <div class="grid-cards">
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Stadtfahrten</h3>
+                    <p>Schnell von A nach B in Ratzeburg und Umgebung. Der Klassiker für Ihren Alltag.</p>
+                </div>
+                <div class="service-card highlight-card">
+                    <div class="icon-box"><i class="fas fa-plane-departure"></i></div>
+                    <h3>Flughafentransfer</h3>
+                    <p>Entspannt zum Gate (HAM & LBC). Wir bringen Sie pünktlich zum Abflug.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-briefcase"></i></div>
+                    <h3>Business</h3>
+                    <p>Rechnungsfahrten und gehobener Service für Ihre Geschäftstermine.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Krankenfahrten</h3>
+                    <p>Einfühlsam und zuverlässig zu Arzt oder Klinik (Abrechnung mit allen Kassen).</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-box-open"></i></div>
+                    <h3>Kurierdienst</h3>
+                    <p>Wichtige Dokumente oder Pakete? Wir liefern direkt und persönlich.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box"><i class="fas fa-bus"></i></div>
+                    <h3>Großraum</h3>
+                    <p>Bis zu 8 Personen in einem Fahrzeug. Perfekt für Feiern und Ausflüge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flotte" class="section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">Modern & Gepflegt</span>
+                <h2>Unsere Fahrzeugflotte</h2>
+            </div>
+            <div class="fleet-grid">
+                <div class="fleet-item">
+                    <div class="fleet-icon"><i class="fas fa-car-side"></i></div>
+                    <div class="fleet-info">
+                        <h3>Limousine</h3>
+                        <span>1-4 Passagiere</span>
+                        <p>Komfortable Limousinen für den täglichen Bedarf.</p>
+                    </div>
+                </div>
+                <div class="fleet-item">
+                    <div class="fleet-icon"><i class="fas fa-shuttle-van"></i></div>
+                    <h3>Business Van</h3>
+                    <span>Viel Gepäck</span>
+                    <p>Mehr Beinfreiheit und Stauraum für Reisen.</p>
+                </div>
+                <div class="fleet-item">
+                    <div class="fleet-icon"><i class="fas fa-users"></i></div>
+                    <h3>Großraumtaxi</h3>
+                    <span>5-8 Passagiere</span>
+                    <p>Gemeinsam ankommen statt getrennt fahren.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarife" class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Faire Tarife</h2>
+                <p>Offizielle Taxitarife des Kreises Herzogtum Lauenburg</p>
+            </div>
+            
+            <div class="tariff-wrapper">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Leistung</th>
+                            <th>Preis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Grundpreis</strong> (Start)</td>
+                            <td class="price">5,00 €</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kilometerpreis</strong> (Werktags, bis 3km)</td>
+                            <td class="price">2,50 € / km</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kilometerpreis</strong> (Werktags, ab 3km)</td>
+                            <td class="price">2,40 € / km</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nacht / So- & Feiertag</strong> (bis 3km)</td>
+                            <td class="price">2,70 € / km</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wartezeit</strong> (pro Std.)</td>
+                            <td class="price">45,00 €</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Großraumzuschlag</strong> (ab 5 Pers.)</td>
+                            <td class="price">+ 10,00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="payment-methods">
+                <span class="pay-text">Wir akzeptieren:</span>
+                <div class="pay-icons">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <i class="fas fa-credit-card"></i>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-apple"></i>
+                    <i class="fab fa-google-pay"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Insel Taxi</h4>
+                <p>Ihr zuverlässiger Partner in Ratzeburg.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-phone"></i> <a href="tel:04541802080">04541 802080</a></li>
+                    <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/491739189239">0173 9189239</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@inseltaxi-ratzeburg.de">info@inseltaxi-ratzeburg.de</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="impressum.html">Impressum</a></li>
+                    <li><a href="datenschutz.html">Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Insel Taxi Ratzeburg. Inhaber: Naeem Ahmed.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.glass-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Form Handler (Google Apps Script)
+        document.getElementById("fahrtForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const statusMsg = document.getElementById("status");
+            const btn = document.querySelector('.btn-submit');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sende...';
+            statusMsg.innerText = "";
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            fetch("https://script.google.com/macros/s/AKfycbzkJAI6ykTGqYvAyLR28oTPZMIkRylNa0XU5_uGuUqfFAgeVdSAIcz2aEk8rcLPACQ/exec", {
+                method: "POST",
+                body: JSON.stringify(data),
+                mode: 'no-cors'
+            })
+            .then(() => {
+                statusMsg.innerText = "✓ Anfrage erfolgreich gesendet! Wir melden uns.";
+                statusMsg.className = "success-msg";
+                btn.innerHTML = 'Gesendet <i class="fas fa-check"></i>';
+                btn.style.background = "#28a745";
+                document.getElementById("fahrtForm").reset();
+                setTimeout(() => {
+                    btn.innerHTML = 'Kostenlos Anfragen <i class="fas fa-paper-plane"></i>';
+                    btn.style.background = "";
+                }, 5000);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                statusMsg.innerText = "Fehler beim Senden. Bitte rufen Sie an.";
+                statusMsg.className = "error-msg";
+                btn.innerHTML = 'Fehler <i class="fas fa-exclamation-triangle"></i>';
+            });
+        });
+    </script>
+</body>
+</html>
