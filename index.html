@@ -31,6 +31,93 @@
         </div>
     </nav>
 
+    <!-- WhatsApp Schnellbuchung (Schritt-für-Schritt) -->
+    <div class="wizard-overlay" id="wizard" aria-hidden="true">
+        <div class="wizard-box" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+            <button type="button" class="wizard-close" id="wizClose" aria-label="Schließen"><i class="fas fa-times"></i></button>
+
+            <div class="wizard-road" aria-hidden="true">
+                <div class="wizard-road-line"></div>
+                <div class="wizard-car" id="wizCar"><i class="fas fa-taxi"></i></div>
+                <div class="wizard-flag"><i class="fas fa-flag-checkered"></i></div>
+            </div>
+            <p class="wizard-stepcount" id="wizCount">Schritt 1 von 6</p>
+
+            <form id="wizForm" novalidate>
+                <!-- 1: Name -->
+                <div class="wiz-step active" data-step="1">
+                    <h3 id="wizardTitle">Hallo! 👋 Wie heißen Sie?</h3>
+                    <input type="text" id="wizName" class="wiz-input" placeholder="Ihr Name" autocomplete="name">
+                </div>
+
+                <!-- 2: Fahrttyp -->
+                <div class="wiz-step" data-step="2">
+                    <h3>Was für eine Fahrt darf's sein?</h3>
+                    <div class="wiz-choices" data-field="type">
+                        <button type="button" class="wiz-choice" data-value="Stadtfahrt"><i class="fas fa-map-marker-alt"></i>Stadtfahrt</button>
+                        <button type="button" class="wiz-choice" data-value="Flughafentransfer"><i class="fas fa-plane-departure"></i>Flughafen</button>
+                        <button type="button" class="wiz-choice" data-value="Krankenfahrt"><i class="fas fa-heartbeat"></i>Krankenfahrt</button>
+                        <button type="button" class="wiz-choice" data-value="Business"><i class="fas fa-briefcase"></i>Business</button>
+                        <button type="button" class="wiz-choice" data-value="Großraumtaxi"><i class="fas fa-users"></i>Großraum</button>
+                        <button type="button" class="wiz-choice" data-value="Kurierfahrt"><i class="fas fa-box-open"></i>Kurier</button>
+                    </div>
+                </div>
+
+                <!-- 3: Route -->
+                <div class="wiz-step" data-step="3">
+                    <h3>Wo geht's los – und wohin?</h3>
+                    <label class="wiz-label" for="wizFrom"><i class="fas fa-circle-dot"></i> Abholung</label>
+                    <input type="text" id="wizFrom" class="wiz-input" placeholder="z. B. Bahnhof Ratzeburg" autocomplete="street-address">
+                    <label class="wiz-label" for="wizTo"><i class="fas fa-location-dot"></i> Ziel</label>
+                    <input type="text" id="wizTo" class="wiz-input" placeholder="z. B. Flughafen Hamburg">
+                </div>
+
+                <!-- 4: Wann -->
+                <div class="wiz-step" data-step="4">
+                    <h3>Wann sollen wir da sein?</h3>
+                    <div class="wiz-choices wiz-choices-2" data-field="when">
+                        <button type="button" class="wiz-choice" data-value="now"><i class="fas fa-bolt"></i>So schnell wie möglich</button>
+                        <button type="button" class="wiz-choice" data-value="later"><i class="far fa-calendar-alt"></i>Später / Vorbestellen</button>
+                    </div>
+                    <div class="wiz-datetime" id="wizDateTime">
+                        <input type="date" id="wizDate" class="wiz-input">
+                        <input type="time" id="wizTime" class="wiz-input">
+                    </div>
+                </div>
+
+                <!-- 5: Personen -->
+                <div class="wiz-step" data-step="5">
+                    <h3>Wie viele Personen fahren mit?</h3>
+                    <div class="wiz-choices wiz-choices-4" data-field="pax">
+                        <button type="button" class="wiz-choice" data-value="1">1</button>
+                        <button type="button" class="wiz-choice" data-value="2">2</button>
+                        <button type="button" class="wiz-choice" data-value="3">3</button>
+                        <button type="button" class="wiz-choice" data-value="4">4</button>
+                        <button type="button" class="wiz-choice" data-value="5">5</button>
+                        <button type="button" class="wiz-choice" data-value="6">6</button>
+                        <button type="button" class="wiz-choice" data-value="7">7</button>
+                        <button type="button" class="wiz-choice" data-value="8">8</button>
+                    </div>
+                    <input type="text" id="wizNote" class="wiz-input" placeholder="Extras? Kindersitz, viel Gepäck … (optional)">
+                </div>
+
+                <!-- 6: Zusammenfassung -->
+                <div class="wiz-step" data-step="6">
+                    <h3>Alles klar – bereit zur Abfahrt? 🚕</h3>
+                    <ul class="wiz-summary" id="wizSummary"></ul>
+                    <p class="wiz-hint">Mit „Start“ öffnet sich WhatsApp mit Ihrer fertigen Nachricht – nur noch absenden.</p>
+                </div>
+
+                <p class="wiz-error" id="wizError" role="alert"></p>
+
+                <div class="wiz-nav">
+                    <button type="button" class="wiz-back" id="wizBack"><i class="fas fa-arrow-left"></i> Zurück</button>
+                    <button type="submit" class="wiz-next" id="wizNext">Weiter <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div class="floating-btns">
         <a href="tel:04541802080" class="float-btn call-btn" title="Anrufen">
             <i class="fas fa-phone-alt"></i>
@@ -49,7 +136,7 @@
                 <p>Nicht nur ein Taxi, sondern Ihr Partner für Mobilität. Pünktlich, sicher und modern durch das Herzogtum Lauenburg.</p>
                 <div class="hero-actions">
                     <a href="tel:04541802080" class="btn btn-primary"><i class="fas fa-phone"></i> 04541 802080</a>
-                    <a href="#services" class="btn btn-outline">Mehr erfahren</a>
+                    <button type="button" class="btn btn-wa-quick js-open-wizard"><i class="fab fa-whatsapp"></i> In 30 Sek. per WhatsApp buchen</button>
                 </div>
             </div>
             </div>
@@ -63,6 +150,17 @@
                     <p>Bequem reservieren. Wir bestätigen Ihre Fahrt in Kürze.</p>
                 </div>
                 
+                <button type="button" class="wa-quick-card js-open-wizard">
+                    <span class="wa-quick-icon"><i class="fab fa-whatsapp"></i></span>
+                    <span class="wa-quick-text">
+                        <strong>Schnellbuchung per WhatsApp</strong>
+                        <small>Ein paar Klicks – Schritt für Schritt, ganz ohne Tippen-Marathon.</small>
+                    </span>
+                    <span class="wa-quick-go">Los geht's <i class="fas fa-arrow-right"></i></span>
+                </button>
+
+                <div class="form-divider"><span>oder klassisch per Formular</span></div>
+
                 <form id="fahrtForm">
                     <div class="form-grid">
                         <div class="input-group">
@@ -345,6 +443,156 @@
                 btn.innerHTML = 'Fehler <i class="fas fa-exclamation-triangle"></i>';
             });
         });
+
+        // ===== WhatsApp Schnellbuchung (Wizard) =====
+        (function() {
+            const WA_NUMBER = '491739189239';
+            const overlay = document.getElementById('wizard');
+            const form = document.getElementById('wizForm');
+            const steps = [...form.querySelectorAll('.wiz-step')];
+            const total = steps.length;
+            const car = document.getElementById('wizCar');
+            const count = document.getElementById('wizCount');
+            const backBtn = document.getElementById('wizBack');
+            const nextBtn = document.getElementById('wizNext');
+            const errorEl = document.getElementById('wizError');
+            const dateEl = document.getElementById('wizDate');
+            const timeEl = document.getElementById('wizTime');
+            const dtBox = document.getElementById('wizDateTime');
+            const data = { type: '', when: '', pax: '' };
+            let current = 1;
+
+            dateEl.min = new Date().toISOString().split('T')[0];
+
+            function show(n) {
+                current = n;
+                steps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+                car.style.left = ((n - 1) / (total - 1) * 100) + '%';
+                count.textContent = 'Schritt ' + n + ' von ' + total;
+                backBtn.style.visibility = n === 1 ? 'hidden' : 'visible';
+                nextBtn.innerHTML = n === total
+                    ? '<i class="fab fa-whatsapp"></i> Start'
+                    : 'Weiter <i class="fas fa-arrow-right"></i>';
+                nextBtn.classList.toggle('wiz-start', n === total);
+                errorEl.textContent = '';
+                if (n === total) buildSummary();
+                const firstInput = steps[n - 1].querySelector('.wiz-input:not([type=date]):not([type=time])');
+                if (firstInput && window.matchMedia('(pointer:fine)').matches) setTimeout(() => firstInput.focus(), 250);
+            }
+
+            function open() {
+                overlay.classList.add('open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                show(1);
+            }
+            function close() {
+                overlay.classList.remove('open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.js-open-wizard').forEach(b => b.addEventListener('click', open));
+            document.getElementById('wizClose').addEventListener('click', close);
+            overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+
+            // Auswahl-Kacheln
+            form.querySelectorAll('.wiz-choices').forEach(group => {
+                group.addEventListener('click', e => {
+                    const btn = e.target.closest('.wiz-choice');
+                    if (!btn) return;
+                    group.querySelectorAll('.wiz-choice').forEach(c => c.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    data[group.dataset.field] = btn.dataset.value;
+                    errorEl.textContent = '';
+                    if (group.dataset.field === 'when') {
+                        dtBox.classList.toggle('show', btn.dataset.value === 'later');
+                        if (btn.dataset.value === 'now') setTimeout(() => show(current + 1), 250);
+                    }
+                    if (group.dataset.field === 'type') {
+                        setTimeout(() => show(current + 1), 250);
+                    }
+                });
+            });
+
+            function val(id) { return document.getElementById(id).value.trim(); }
+
+            function validate(n) {
+                if (n === 1 && !val('wizName')) return 'Bitte geben Sie Ihren Namen ein.';
+                if (n === 2 && !data.type) return 'Bitte wählen Sie eine Fahrtart.';
+                if (n === 3 && (!val('wizFrom') || !val('wizTo'))) return 'Bitte Abholort und Ziel angeben.';
+                if (n === 4) {
+                    if (!data.when) return 'Bitte wählen Sie einen Zeitpunkt.';
+                    if (data.when === 'later' && (!dateEl.value || !timeEl.value)) return 'Bitte Datum und Uhrzeit wählen.';
+                }
+                if (n === 5 && !data.pax) return 'Bitte Personenanzahl wählen.';
+                return '';
+            }
+
+            function whenText() {
+                if (data.when === 'now') return 'So schnell wie möglich';
+                const [y, m, d] = dateEl.value.split('-');
+                return d + '.' + m + '.' + y + ', ' + timeEl.value + ' Uhr';
+            }
+
+            function buildSummary() {
+                const rows = [
+                    ['fa-user', val('wizName')],
+                    ['fa-taxi', data.type],
+                    ['fa-circle-dot', val('wizFrom')],
+                    ['fa-location-dot', val('wizTo')],
+                    ['fa-clock', whenText()],
+                    ['fa-users', data.pax + (data.pax === '1' ? ' Person' : ' Personen')]
+                ];
+                if (val('wizNote')) rows.push(['fa-comment', val('wizNote')]);
+                const ul = document.getElementById('wizSummary');
+                ul.innerHTML = '';
+                rows.forEach(([icon, text]) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = '<i class="fas ' + icon + '"></i>';
+                    li.appendChild(document.createTextNode(text));
+                    ul.appendChild(li);
+                });
+            }
+
+            function sendWhatsApp() {
+                const lines = [
+                    'Hallo Insel Taxi, ich möchte eine Fahrt buchen 🚕',
+                    '',
+                    'Name: ' + val('wizName'),
+                    'Fahrtart: ' + data.type,
+                    'Von: ' + val('wizFrom'),
+                    'Nach: ' + val('wizTo'),
+                    'Wann: ' + whenText(),
+                    'Personen: ' + data.pax
+                ];
+                if (val('wizNote')) lines.push('Hinweis: ' + val('wizNote'));
+                const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+                window.open(url, '_blank');
+                close();
+            }
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const err = validate(current);
+                if (err) {
+                    errorEl.textContent = err;
+                    steps[current - 1].classList.remove('shake');
+                    void steps[current - 1].offsetWidth;
+                    steps[current - 1].classList.add('shake');
+                    return;
+                }
+                if (current < total) show(current + 1);
+                else sendWhatsApp();
+            });
+            backBtn.addEventListener('click', () => { if (current > 1) show(current - 1); });
+
+            // Enter im ersten Ziel-Feld springt ins zweite statt weiter
+            document.getElementById('wizFrom').addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); document.getElementById('wizTo').focus(); }
+            });
+        })();
     </script>
 </body>
 </html>
